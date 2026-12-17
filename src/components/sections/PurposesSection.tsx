@@ -8,6 +8,7 @@ import {
   formatPct,
   formatShare,
   niceTicks,
+  pctWithArticle,
 } from '../../utils/analytics';
 import { COLORS, PURPOSE_COLORS } from '../../utils/chartTheme';
 
@@ -123,7 +124,7 @@ export function PurposesSection({ records }: PurposesSectionProps) {
       <SectionHeader
         number="03"
         title="A cosa servono i satelliti"
-        description="Quasi tutta la flotta serve a comunicare o a osservare la Terra. Lo scopo cambia molto anche in base all'orbita: più varietà in basso, più comunicazioni lassù."
+        description="Quasi tutta la flotta serve a comunicare o a osservare la Terra. Lo scopo cambia molto in base all'orbita: le comunicazioni dominano in orbita bassa e geostazionaria, mentre l'orbita con la composizione più varia è quella ellittica."
       />
 
       <StatRow>
@@ -183,18 +184,18 @@ export function PurposesSection({ records }: PurposesSectionProps) {
         <InsightBox
           items={[
             topPurpose
-              ? `Lo scopo più diffuso è ${topPurpose.label}, con il ${formatPct(
+              ? `Lo scopo più diffuso è ${topPurpose.label}, con ${pctWithArticle(
                   (topPurpose.value / Math.max(summary.total, 1)) * 100
                 )} dei satelliti.`
               : 'Nessuno scopo corrisponde ai filtri.',
             secondPurpose
-              ? `Al secondo posto c'è ${secondPurpose.label}, con il ${formatPct(
+              ? `Al secondo posto c'è ${secondPurpose.label}, con ${pctWithArticle(
                   (secondPurpose.value / Math.max(summary.total, 1)) * 100
                 )}.`
               : 'La selezione contiene un solo scopo.',
             summary.geoCommsShare !== null
-              ? `In orbita GEO il ${formatPct(summary.geoCommsShare)} dei satelliti serve alle comunicazioni.`
-              : `Il ${formatPct(summary.leoShare)} dei satelliti è in orbita bassa (LEO).`,
+              ? `In orbita GEO ${pctWithArticle(summary.geoCommsShare)} dei satelliti serve alle comunicazioni.`
+              : `${pctWithArticle(summary.leoShare, 0, true)} dei satelliti è in orbita bassa (LEO).`,
           ]}
         />
       </div>

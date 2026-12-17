@@ -56,7 +56,7 @@ export function SatcatSection({ catalog }: SatcatSectionProps) {
   if (viewMode === 'all' || viewMode === 'payloads') {
     historyTraces.push({
       type: 'bar',
-      name: 'Satelliti operativi (payload)',
+      name: 'Satelliti (payload)',
       x: timeline.map((p) => p.year),
       y: timeline.map((p) => p.payloads),
       marker: {
@@ -208,13 +208,13 @@ export function SatcatSection({ catalog }: SatcatSectionProps) {
         number="01"
         title="SATCAT: 70 anni di evoluzione orbitale"
         description="Il catalogo SATCAT traccia ogni singolo oggetto entrato nello spazio dal 1957 a oggi: satelliti, stadi di razzi vettori e frammenti di detriti. Ecco l'analisi quantitativa della popolazione orbitale."
-        badge="Catalogo SATCAT completo · 1957–2026 · senza filtri"
+        badge="GCAT · J. McDowell (planet4589.org/space/gcat) · senza filtri"
       />
 
       {/* 1. In primo piano: Grafico temporale storico */}
       <ChartCard
         title="Timeline storica dei lanci (1957–2026)"
-        subtitle="Confronto temporale tra satelliti operativi (payload) e totale oggetti immessi in catalogo per anno"
+        subtitle="Confronto temporale tra satelliti (payload) e totale oggetti immessi in catalogo per anno"
         badge={
           <div className="flex items-center gap-1 rounded-full border border-black/[0.08] bg-[#F5F5F7] p-1 text-[11px] font-medium text-[#6E6E73]">
             <button
@@ -311,7 +311,7 @@ export function SatcatSection({ catalog }: SatcatSectionProps) {
               <StatCard
                 label="Totale storico censito (dal 1957)"
                 value={formatNumber(catalog.totalObjects)}
-                hint={`di cui ${formatNumber(catalog.reentered)} già rientrati nell'atmosfera (${formatPct(insights?.reenteredShare ?? 49.9, 1)}%)`}
+                hint={`di cui ${formatNumber(catalog.reentered)} già rientrati nell'atmosfera (${formatPct(insights?.reenteredShare ?? 49.9, 1)})`}
               />
             </div>
           ) : (
@@ -347,9 +347,10 @@ export function SatcatSection({ catalog }: SatcatSectionProps) {
                   </span>
                 </div>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-[#52525B]">
-                  Per decenni (fino al 2018), ogni anno la maggioranza degli oggetti immessi nello spazio
-                  era composta da frammenti di detriti e stadi esausti. Oggi, grazie a dispenser compatti e
-                  regole anti-detrito, la quasi totalità degli oggetti immessi sono payload operativi.
+                  Per decenni la maggioranza degli oggetti immessi nello spazio è stata composta da frammenti
+                  di detriti e stadi esausti, con alcune eccezioni recenti: nel 2015, 2016 e 2017 i satelliti
+                  sono stati più della metà degli oggetti immessi. Oggi, grazie a dispenser compatti e regole
+                  anti-detrito, la quasi totalità degli oggetti immessi sono payload operativi.
                 </p>
               </div>
 
@@ -381,7 +382,7 @@ export function SatcatSection({ catalog }: SatcatSectionProps) {
           <Info size={16} className="shrink-0 text-[#007AFF]" />
           <span className="font-semibold">Cosa c&apos;è oggi nello spazio?</span>
           <span className="hidden text-[#6E6E73] sm:inline">
-            — Dettaglio dei {formatNumber(catalog.inOrbit)} oggetti suddivisi tra satelliti operativi, detriti, stadi e componenti
+            — Dettaglio dei {formatNumber(catalog.inOrbit)} oggetti suddivisi tra satelliti, detriti, stadi e componenti
           </span>
         </div>
 

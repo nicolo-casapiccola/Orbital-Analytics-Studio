@@ -108,7 +108,8 @@ export default function App() {
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-8 text-[12px] leading-relaxed text-[#8E8E93] sm:px-6">
           <p>
             <strong className="font-semibold text-[#6E6E73]">Fonti.</strong> Union of Concerned
-            Scientists Satellite Database (snapshot 27 aprile 2023), catalogo completo SATCAT (68.140 oggetti
+            Scientists Satellite Database (snapshot 27 aprile 2023), catalogo SATCAT del GCAT — General
+            Catalog of Artificial Space Objects di J. McDowell (planet4589.org/space/gcat, 68.140 oggetti
             tracciati dal 1957 al 2026) e Registro Nazionale degli Oggetti Spaziali dell&apos;ASI (Agenzia Spaziale Italiana).
           </p>
           <p>

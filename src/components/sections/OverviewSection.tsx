@@ -8,6 +8,7 @@ import {
   formatPct,
   getPeriodRange,
   niceTicks,
+  pctWithArticle,
 } from '../../utils/analytics';
 import { COLORS } from '../../utils/chartTheme';
 
@@ -113,9 +114,9 @@ export function OverviewSection({ records, timelineRecords, meta, period }: Over
         <InsightBox
           note="Il 2023 è escluso dal grafico: il censimento UCS si ferma al 27 aprile 2023."
           items={[
-            `Il ${formatPct(recentShare)} dei satelliti lanciati tra il 1974 e il 2022 è partito dal 2020.`,
+            `${pctWithArticle(recentShare, 0, true)} dei satelliti lanciati tra il 1974 e il 2022 è partito dal 2020.`,
             `Il ${peak.year} è l'anno record: ${formatNumber(peak.value)} satelliti lanciati.`,
-            `Il ${formatPct(summary.commercialPct)} dei satelliti selezionati è a uso commerciale.`,
+            `${pctWithArticle(summary.commercialPct, 0, true)} dei satelliti selezionati è a uso commerciale.`,
           ]}
         />
       </div>

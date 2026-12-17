@@ -128,8 +128,8 @@ export function FilterBar({
         </div>
       </div>
       <p className="mt-3 text-[11.5px] leading-relaxed text-[#8E8E93]">
-        I filtri aggiornano le sezioni 01–03 e la tabella. La sezione Detriti usa il catalogo
-        completo, senza filtri.
+        I filtri aggiornano le sezioni UCS, Scopi, Operatori e Dati. Il catalogo SATCAT e il
+        Registro ASI dell&apos;Italia usano invece i dati completi, senza filtri.
       </p>
     </div>
   );

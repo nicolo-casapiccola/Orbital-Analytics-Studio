@@ -16,7 +16,7 @@ L'app usa tre dataset reali nella cartella `datasets/`:
 | File | Contenuto |
 |---|---|
 | `ucs_satellites.csv` | Censimento UCS dei satelliti: operatore, paese, scopo, utenza, massa. Snapshot 27 aprile 2023. |
-| `satcat.csv` | Catalogo SATCAT di tutti gli oggetti tracciati dal 1957 al 2026: payload, detriti, stadi, componenti. |
+| `satcat.csv` | Catalogo SATCAT del GCAT — General Catalog of Artificial Space Objects (J. McDowell, planet4589.org/space/gcat) — di tutti gli oggetti tracciati dal 1957 al 2026: payload, detriti, stadi, componenti. |
 | `asi.csv` | Registro Nazionale degli Oggetti Spaziali dell'Agenzia Spaziale Italiana (ASI): missioni, operatori e basi dal 1964. |
 
 I dataset vengono elaborati da `scripts/prepare-data.mjs` che genera `src/data/dataset.json`. In questo modo l'app parte all'istante senza dover parsare nel browser i file CSV di grandi dimensioni.
@@ -45,6 +45,7 @@ npm run build
 
 ## Note sui dati e sui picchi storici
 
+- **Fonte del catalogo**: `satcat.csv` proviene dal GCAT — General Catalog of Artificial Space Objects di Jonathan C. McDowell (planet4589.org/space/gcat, licenza CC-BY), come indicato dalla colonna `jcat` con gli identificativi `S########`.
 - **Catalogo SATCAT e i 3 Grandi Picchi**:
   - **Guerra Fredda (1982–1984)**: record di 233 satelliti nel 1983 e 2.748 oggetti complessivi nel 1982 durante le massime tensioni USA–URSS.
   - **Caduta Unione Sovietica (1988–1990)**: ultimo sprint sovietico (218 satelliti nel 1990 con la stazione Mir e i satelliti Cosmos) prima del crollo dell'URSS a fine 1991.

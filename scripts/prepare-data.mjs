@@ -419,7 +419,7 @@ function main() {
     const isSD = categoryState.startsWith('S/D');
     const isRB = categoryState.startsWith('R/B');
     const isMRO = categoryState.startsWith('MRO');
-    const active = categoryState.includes('(A)');
+    const markedActive = categoryState.includes('(A)');
 
     let category = 'Satellite (Payload)';
     if (isSD) category = 'Dispenser / Vettore OTV';
@@ -434,6 +434,11 @@ function main() {
 
     const launchInfo = normalizeAsiDate(row['Data di Lancio'], launchFallback.year, launchFallback.date);
     const reentryInfo = normalizeAsiDate(row['Data di Rientro']);
+
+    // Un oggetto con data di rientro non è più in orbita, anche se il CSV lo
+    // marca ancora come attivo "(A)": senza questo controllo gli "operativi"
+    // conterebbero anche i rientrati.
+    const active = markedActive && !reentryInfo.date;
 
     let status = active ? 'In orbita (Attivo)' : 'Inattivo';
     if (reentryInfo.date) {

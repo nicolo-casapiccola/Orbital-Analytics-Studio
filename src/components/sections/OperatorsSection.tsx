@@ -6,6 +6,7 @@ import {
   formatNumber,
   formatPct,
   niceTicks,
+  pctWithArticle,
   truncateLabel,
 } from '../../utils/analytics';
 import { COLORS } from '../../utils/chartTheme';
@@ -127,7 +128,7 @@ export function OperatorsSection({ records }: OperatorsSectionProps) {
           <PlotlyChart data={operatorsChart.data} layout={operatorsChart.layout} height={360} />
         </ChartCard>
         <ChartCard
-          title="I 8 paesi con più satelliti"
+          title="Gli 8 paesi con più satelliti"
           subtitle="Paese dichiarato dall'operatore · % sul totale"
         >
           <PlotlyChart data={countriesChart.data} layout={countriesChart.layout} height={300} />
@@ -138,14 +139,14 @@ export function OperatorsSection({ records }: OperatorsSectionProps) {
         <InsightBox
           items={[
             topOperator
-              ? `${topOperator.label} gestisce il ${formatPct(
+              ? `${topOperator.label} gestisce ${pctWithArticle(
                   (topOperator.value / Math.max(summary.total, 1)) * 100,
                   1
                 )} dei satelliti della selezione.`
               : 'Nessun operatore corrisponde ai filtri.',
-            `I primi 3 operatori coprono il ${formatPct(summary.top3OperatorShare)} del totale.`,
+            `I primi 3 operatori coprono ${pctWithArticle(summary.top3OperatorShare)} del totale.`,
             topCountry
-              ? `Il paese principale è ${topCountry.label}, con il ${formatPct(
+              ? `Il paese principale è ${topCountry.label}, con ${pctWithArticle(
                   (topCountry.value / Math.max(summary.total, 1)) * 100
                 )} dei satelliti.`
               : 'Nessun paese corrisponde ai filtri.',

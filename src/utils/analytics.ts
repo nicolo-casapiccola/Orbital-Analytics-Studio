@@ -39,6 +39,20 @@ export function formatShare(value: number): string {
   return formatPct(value);
 }
 
+/**
+ * Percentuale preceduta dall'articolo determinativo italiano corretto
+ * (es. "l'81%", "il 74%", "lo 0%"). L'articolo viene scelto in base a come si
+ * legge il numero, così resta corretto anche quando i filtri cambiano il valore.
+ */
+export function pctWithArticle(value: number, digits = 0, capitalize = false): string {
+  const n = Math.abs(Math.round(value));
+  const tens = n % 100;
+  const vowelStart = tens === 1 || tens === 8 || tens === 11 || (tens >= 80 && tens <= 89);
+  const article = n === 0 ? 'lo' : vowelStart ? "l'" : 'il';
+  const cased = capitalize ? article[0].toUpperCase() + article.slice(1) : article;
+  return `${cased}${article.endsWith("'") ? '' : ' '}${formatPct(value, digits)}`;
+}
+
 export interface TickSet {
   vals: number[];
   text: string[];

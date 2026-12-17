@@ -148,7 +148,7 @@ export function ItalySection({ italy }: ItalySectionProps) {
       <SectionHeader
         number="05"
         title="L'Italia nello Spazio"
-        description="Dalla storica piattaforma marina equatoriale San Marco in Kenya (1964) fino ai radar di precisione COSMO-SkyMed e ai vettori logistici orbitali ION. Analisi del Registro Nazionale degli Oggetti Spaziali (ASI)."
+        description="Dal San Marco 1 (1964), lanciato da Wallops Island (USA), alla piattaforma equatoriale San Marco in Kenya usata dalle missioni successive, fino ai radar di precisione COSMO-SkyMed e ai vettori logistici orbitali ION. Analisi del Registro Nazionale degli Oggetti Spaziali (ASI)."
         badge="Registro ASI (/datasets/asi.csv) & SATCAT"
       />
 
@@ -171,7 +171,7 @@ export function ItalySection({ italy }: ItalySectionProps) {
           hint="ASI, Difesa, D-Orbit, Università"
         />
         <StatCard
-          label="Banderuola IT nel SATCAT"
+          label="Bandiera IT nel SATCAT"
           value={formatNumber(stats.satcatItalianCount)}
           hint="oggetti italiani nel catalogo globale"
         />
